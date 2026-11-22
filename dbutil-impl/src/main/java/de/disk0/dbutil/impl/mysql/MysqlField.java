@@ -11,6 +11,7 @@ import de.disk0.dbutil.api.TableReference;
 import de.disk0.dbutil.impl.util.AliasGenerator;
 import de.disk0.dbutil.impl.util.EnumUtil;
 import de.disk0.dbutil.impl.util.FormatUtil;
+import de.disk0.dbutil.impl.util.Identifiers;
 
 public class MysqlField implements Field {
 
@@ -43,18 +44,18 @@ public class MysqlField implements Field {
 	
 	public MysqlField(TableReference tr, String field) {
 		this.table = tr.getAlias();
-		this.field = field;
+		this.field = Identifiers.require(field, "column");
 	}
 	
 	public MysqlField(Aggregate aggregate, TableReference tr, String field) {
 		this.aggregate = aggregate;
 		this.table = tr.getAlias();
-		this.field = field;
+		this.field = Identifiers.require(field, "column");
 	}
 	
 	public MysqlField(Field fr, String alias) {
 		fields.add(fr);
-		this.alias = alias;
+		this.alias = alias == null ? null : Identifiers.require(alias, "alias");
 	}
 	
 	@Override

@@ -11,6 +11,7 @@ import de.disk0.dbutil.api.JoinTable;
 import de.disk0.dbutil.api.TableReference;
 import de.disk0.dbutil.api.entities.BaseEntity;
 import de.disk0.dbutil.impl.util.AliasGenerator;
+import de.disk0.dbutil.impl.util.Identifiers;
 import de.disk0.dbutil.impl.util.PersistenceApiUtils;
 
 public class MysqlTableReferenceSimple implements TableReference {
@@ -31,7 +32,7 @@ public class MysqlTableReferenceSimple implements TableReference {
 	
 	protected MysqlTableReferenceSimple(AliasGenerator aliasGenerator, String table) {
 		this(aliasGenerator);
-		this.table = table;
+		this.table = Identifiers.require(table, "table");
 		this.alias = aliasGenerator.generateAlias(table);
 	}
 	
